@@ -1,5 +1,10 @@
 # Windows Clean & Optimize Tool
 
+![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
+![license](https://img.shields.io/badge/license-MIT-green)
+![ui](https://img.shields.io/badge/UI-Chinese-red)
+![deps](https://img.shields.io/badge/dependencies-none-brightgreen)
+
 English | [简体中文](README.md)
 
 A Windows maintenance toolkit that ships as **one `.bat` file**. Double-click and run. No installer, no .NET, no runtime, no network access required.
@@ -10,6 +15,13 @@ Three rules shape every module: **read the current state first, verify after wri
 
 ![main menu](docs/screenshots/main-menu.png)
 
+## How it differs from other cleanup scripts
+
+- **One file only.** Drop `系统清理优化工具.bat` on any Windows machine: no runtime, no .NET, no network, runs from a USB stick.
+- **Driver backups are per-machine.** Backups land in `drivers\<computer-name>` next to the script, and restore asks which machine first, so several machines never mix. The older layout that dumped drivers straight into `drivers\` is still readable.
+- **Runs inside WinPE.** When Windows will not boot, back up drivers offline with DISM; if PowerShell 5 is missing in PE the script detects it and degrades gracefully.
+- **Look first, and a way back.** Most modules come as a pair, inspect and change; every step is written to `logs\` so you can trace what happened.
+- **Chinese UI**, single keypress navigation, no commands to memorise.
 ## Features
 
 | Key | Module | What it does |

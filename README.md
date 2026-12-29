@@ -1,5 +1,10 @@
 # 系统清理与优化工具 v7.0
 
+![platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
+![license](https://img.shields.io/badge/license-MIT-green)
+![ui](https://img.shields.io/badge/UI-%E4%B8%AD%E6%96%87-red)
+![deps](https://img.shields.io/badge/dependencies-none-brightgreen)
+
 [English](README.en.md) | 简体中文
 
 一个跑在 Windows 上的维护工具，整个程序就是一个 `.bat` 文件。双击就能用，不需要安装，不需要 .NET，不需要额外运行库，也不需要联网。
@@ -8,6 +13,13 @@
 
 ![主菜单](docs/screenshots/main-menu.png)
 
+## 跟别的清理脚本比，区别在哪
+
+- **只有一个文件**。`系统清理优化工具.bat` 复制到哪台机器都能跑，不装运行库、不要 .NET、不用联网，U 盘带着走。
+- **驱动备份按机器分目录**。备份落到程序旁边的 `drivers\<计算机名>`，还原时先选机器名，重装系统后一份份装回来，多台机器不会串。旧版把驱动直接堆在 `drivers` 根目录的结构也能读。
+- **PE 里能跑**。开机进不去系统时，在 PE 下备份用 DISM 离线导出；PE 缺 PowerShell 5 的时候脚本会自己判断并降级。
+- **动手前先看，动完能回头**。菜单里同一个模块通常成对出现"看现状"和"改"，改完可以回读核对；每一步写 `logs\`，出问题照着日志倒查。
+- **界面全中文**，按一个键就进，不用记命令。
 ## 功能
 
 ### 主菜单
