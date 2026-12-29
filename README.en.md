@@ -8,6 +8,8 @@ It gathers the chores you actually do when repairing a Windows machine into a si
 
 Three rules shape every module: **read the current state first, verify after writing, and leave a way back**.
 
+![main menu](docs/screenshots/main-menu.png)
+
 ## Features
 
 | Key | Module | What it does |
