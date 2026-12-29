@@ -1109,14 +1109,14 @@ echo ================== 模块5  优化内存占用 ==================
 echo ---------- 内存占用前10的进程 ----------
 powershell -NoProfile -Command "Get-Process | Sort-Object WorkingSet64 -Descending | Select-Object -First 10 | ForEach-Object { '{0,8:N0} MB  {1}' -f ($_.WorkingSet64/1MB), $_.ProcessName }"
 echo.
-powershell -NoProfile -Command "$o=Get-CimInstance Win32_OperatingSystem; '优化前  可用物理内存: ' + [math]::Round($o.FreePhysicalMemory/1MB,2) + ' GB  /  共 ' + [math]::Round($o.TotalVisibleMemorySize/1MB,2) + ' GB'"
+call :MEMAVAIL 优化前
 echo.
 choice /c yn /n /m "是否执行内存整理? [Y]继续  [N]返回: "
 if errorlevel 2 goto CANCEL
 echo.
 echo 正在整理各进程工作集，大约需要 10~30 秒...
 powershell -NoProfile -Command "$q=[char]34; $cd='[DllImport(' + $q + 'psapi.dll' + $q + ')] public static extern bool EmptyWorkingSet(IntPtr h);'; try { Add-Type -MemberDefinition $cd -Name MemApi -Namespace Tool -ErrorAction Stop } catch { '内存接口加载失败，跳过整理：' + $_.Exception.Message }; $n=0; $c=0; foreach($p in Get-Process -ErrorAction SilentlyContinue){ $c++; try { if([Tool.MemApi]::EmptyWorkingSet($p.Handle)){ $n++ } } catch {} }; '已整理进程数: ' + $n + ' / 共 ' + $c + ' 个进程'"
-powershell -NoProfile -Command "$o=Get-CimInstance Win32_OperatingSystem; '优化后  可用物理内存: ' + [math]::Round($o.FreePhysicalMemory/1MB,2) + ' GB  /  共 ' + [math]::Round($o.TotalVisibleMemorySize/1MB,2) + ' GB'"
+call :MEMAVAIL 优化后
 echo.
 echo   说明：这一步是让空闲进程把内存还给系统，效果是暂时的。
 echo         如果内存常年吃紧，真正有效的是关掉不用的后台程序和浏览器标签页。
@@ -2425,4 +2425,9 @@ powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEn
 for /f "usebackq delims=" %%a in ("%_FS%") do echo %%a
 for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
 del "%_FS%" >nul 2>&1
+goto :eof
+
+REM ---------- 子程序：可用内存读数（用法：call :MEMAVAIL 前缀文案） ----------
+:MEMAVAIL
+powershell -NoProfile -Command "$o=Get-CimInstance Win32_OperatingSystem; '%1  可用物理内存: ' + [math]::Round($o.FreePhysicalMemory/1MB,2) + ' GB  /  共 ' + [math]::Round($o.TotalVisibleMemorySize/1MB,2) + ' GB'"
 goto :eof
