@@ -170,11 +170,7 @@ echo ================== 模块1  C盘垃圾扫描 ==================
 echo   本模块只统计，不删除任何文件。
 echo.
 echo ---------- 各类缓存与临时文件占用 ----------
-set "_FS=%TEMP%\_fslist_out.txt"
-powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEncoding(936); $ErrorActionPreference='SilentlyContinue'; $D=@(@{P=$env:TEMP;N='用户临时文件'},@{P=$env:SystemRoot+'\Temp';N='Windows临时文件'},@{P=$env:LOCALAPPDATA+'\CrashDumps';N='程序崩溃转储'},@{P=$env:SystemRoot+'\SoftwareDistribution\Download';N='Windows更新缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Windows\INetCache';N='IE与系统网页缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Edge\User Data\Default\Cache';N='Edge缓存'},@{P=$env:LOCALAPPDATA+'\Google\Chrome\User Data\Default\Cache';N='Chrome缓存'},@{P=$env:DOCS+'\WeChat Files';N='微信旧版数据目录'},@{P=$env:DOCS+'\xwechat_files';N='微信新版数据目录'},@{P=$env:DOCS+'\Tencent Files';N='QQ数据目录'}); $t=0; foreach($o in $D){ $k=$o.P; if([string]::IsNullOrWhiteSpace($k)){continue}; if(-not (Test-Path -LiteralPath $k)){ '   -(未创建)  '+$k+'   ['+$o.N+']'; continue }; $s=(Get-ChildItem -LiteralPath $k -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; if(-not $s){$s=0}; $t+=$s; '{0,9:N1} MB  {1}   [{2}]' -f ($s/1MB),$k,$o.N }; '{0,9:N1} MB  合计' -f ($t/1MB)" > "%_FS%" 2>nul
-for /f "usebackq delims=" %%a in ("%_FS%") do echo %%a
-for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
-del "%_FS%" >nul 2>&1
+call :DIRSCAN
 echo.
 echo   注：微信、QQ 目录已包含聊天记录和接收的文件，这里只是报大小，不代表都能删。
 echo.
@@ -244,11 +240,7 @@ echo   注意：缓存文件是永久删除，不进回收站
 echo         建议先退出微信和QQ，被占用的缓存文件删不掉
 echo.
 echo ---------- 清理前占用 ----------
-set "_FS=%TEMP%\_fslist_out.txt"
-powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEncoding(936); $ErrorActionPreference='SilentlyContinue'; $D=@(@{P=$env:TEMP;N='用户临时文件'},@{P=$env:SystemRoot+'\Temp';N='Windows临时文件'},@{P=$env:LOCALAPPDATA+'\CrashDumps';N='程序崩溃转储'},@{P=$env:SystemRoot+'\SoftwareDistribution\Download';N='Windows更新缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Windows\INetCache';N='IE与系统网页缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Edge\User Data\Default\Cache';N='Edge缓存'},@{P=$env:LOCALAPPDATA+'\Google\Chrome\User Data\Default\Cache';N='Chrome缓存'},@{P=$env:DOCS+'\WeChat Files';N='微信旧版数据目录'},@{P=$env:DOCS+'\xwechat_files';N='微信新版数据目录'},@{P=$env:DOCS+'\Tencent Files';N='QQ数据目录'}); $t=0; foreach($o in $D){ $k=$o.P; if([string]::IsNullOrWhiteSpace($k)){continue}; if(-not (Test-Path -LiteralPath $k)){ '   -(未创建)  '+$k+'   ['+$o.N+']'; continue }; $s=(Get-ChildItem -LiteralPath $k -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; if(-not $s){$s=0}; $t+=$s; '{0,9:N1} MB  {1}   [{2}]' -f ($s/1MB),$k,$o.N }; '{0,9:N1} MB  合计' -f ($t/1MB)" > "%_FS%" 2>nul
-for /f "usebackq delims=" %%a in ("%_FS%") do echo %%a
-for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
-del "%_FS%" >nul 2>&1
+call :DIRSCAN
 echo.
 choice /c yn /n /m "确认开始清理? [Y]开始  [N]取消: "
 if errorlevel 2 goto CANCEL
@@ -287,11 +279,7 @@ echo [5/6] 清理微信缓存...
 powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEncoding(936); $R=@($env:DOCS+'\WeChat Files',$env:DOCS+'\xwechat_files',$env:DOCS+'\Tencent Files',$env:LOCALAPPDATA+'\Tencent',$env:APPDATA+'\Tencent'); $N=@('Cache','cache','Temp','temp','Log','log'); foreach($r in $R){ if(-not (Test-Path -LiteralPath $r)){continue}; Get-ChildItem -LiteralPath $r -Recurse -Directory -ErrorAction SilentlyContinue | Where-Object { $N -contains $_.Name } | ForEach-Object { $p=$_.FullName; $z=(Get-ChildItem -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; if(-not $z){$z=0}; Remove-Item -LiteralPath $p -Recurse -Force -ErrorAction SilentlyContinue; '   已清理 ' + $p + '  (' + [math]::Round($z/1MB,1) + ' MB)' } }"
 echo       完成
 echo ---------- 清理后占用 ----------
-set "_FS=%TEMP%\_fslist_out.txt"
-powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEncoding(936); $ErrorActionPreference='SilentlyContinue'; $D=@(@{P=$env:TEMP;N='用户临时文件'},@{P=$env:SystemRoot+'\Temp';N='Windows临时文件'},@{P=$env:LOCALAPPDATA+'\CrashDumps';N='程序崩溃转储'},@{P=$env:SystemRoot+'\SoftwareDistribution\Download';N='Windows更新缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Windows\INetCache';N='IE与系统网页缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Edge\User Data\Default\Cache';N='Edge缓存'},@{P=$env:LOCALAPPDATA+'\Google\Chrome\User Data\Default\Cache';N='Chrome缓存'},@{P=$env:DOCS+'\WeChat Files';N='微信旧版数据目录'},@{P=$env:DOCS+'\xwechat_files';N='微信新版数据目录'},@{P=$env:DOCS+'\Tencent Files';N='QQ数据目录'}); $t=0; foreach($o in $D){ $k=$o.P; if([string]::IsNullOrWhiteSpace($k)){continue}; if(-not (Test-Path -LiteralPath $k)){ '   -(未创建)  '+$k+'   ['+$o.N+']'; continue }; $s=(Get-ChildItem -LiteralPath $k -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; if(-not $s){$s=0}; $t+=$s; '{0,9:N1} MB  {1}   [{2}]' -f ($s/1MB),$k,$o.N }; '{0,9:N1} MB  合计' -f ($t/1MB)" > "%_FS%" 2>nul
-for /f "usebackq delims=" %%a in ("%_FS%") do echo %%a
-for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
-del "%_FS%" >nul 2>&1
+call :DIRSCAN
 echo.
 echo 清理完成，各目录前后对比已写入：%LOG%
 call :PAUSEBACK
@@ -2428,4 +2416,13 @@ echo.
 echo   看完按任意键返回
 timeout /t 300 >nul 2>nul
 if errorlevel 1 pause >nul
+goto :eof
+
+REM ---------- 子程序：目录占用统计（原 3 处重复块抽出） ----------
+:DIRSCAN
+set "_FS=%TEMP%\_fslist_out.txt"
+powershell -NoProfile -Command "[Console]::OutputEncoding=[Text.Encoding]::GetEncoding(936); $ErrorActionPreference='SilentlyContinue'; $D=@(@{P=$env:TEMP;N='用户临时文件'},@{P=$env:SystemRoot+'\Temp';N='Windows临时文件'},@{P=$env:LOCALAPPDATA+'\CrashDumps';N='程序崩溃转储'},@{P=$env:SystemRoot+'\SoftwareDistribution\Download';N='Windows更新缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Windows\INetCache';N='IE与系统网页缓存'},@{P=$env:LOCALAPPDATA+'\Microsoft\Edge\User Data\Default\Cache';N='Edge缓存'},@{P=$env:LOCALAPPDATA+'\Google\Chrome\User Data\Default\Cache';N='Chrome缓存'},@{P=$env:DOCS+'\WeChat Files';N='微信旧版数据目录'},@{P=$env:DOCS+'\xwechat_files';N='微信新版数据目录'},@{P=$env:DOCS+'\Tencent Files';N='QQ数据目录'}); $t=0; foreach($o in $D){ $k=$o.P; if([string]::IsNullOrWhiteSpace($k)){continue}; if(-not (Test-Path -LiteralPath $k)){ '   -(未创建)  '+$k+'   ['+$o.N+']'; continue }; $s=(Get-ChildItem -LiteralPath $k -Recurse -Force -ErrorAction SilentlyContinue | Measure-Object Length -Sum).Sum; if(-not $s){$s=0}; $t+=$s; '{0,9:N1} MB  {1}   [{2}]' -f ($s/1MB),$k,$o.N }; '{0,9:N1} MB  合计' -f ($t/1MB)" > "%_FS%" 2>nul
+for /f "usebackq delims=" %%a in ("%_FS%") do echo %%a
+for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
+del "%_FS%" >nul 2>&1
 goto :eof
