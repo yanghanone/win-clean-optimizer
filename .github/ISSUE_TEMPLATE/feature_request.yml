@@ -1,0 +1,47 @@
+name: 功能建议 / Feature request
+description: 希望增加某个模块，或改进现有模块的做法
+title: "[建议] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提建议时最好说清「什么场景下遇到什么问题」，比只说「加个清理功能」有用得多。
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你在修什么、维护什么机器时觉得缺了这个功能
+      placeholder: 给同事的老笔记本做重装前准备，驱动备份完找不到存档在哪台机器上
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 希望怎么做
+      description: 你期望的菜单项、步骤或输出格式
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 现在用什么办法绕
+      description: 目前是用命令行、别的工具还是手动做
+    validations:
+      required: false
+  - type: dropdown
+    id: module
+    attributes:
+      label: 属于哪个模块
+      options:
+        - 清理（1、2、9）
+        - 注册表（3）
+        - 网络（4）
+        - 修复类（5、6、B）
+        - 桌面美化（7）
+        - 体检（8、C）
+        - 时间与更新（A）
+        - 驱动备份还原（D）
+        - 新模块
+    validations:
+      required: true

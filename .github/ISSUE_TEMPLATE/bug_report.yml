@@ -1,0 +1,55 @@
+name: 问题反馈 / Bug report
+description: 某个菜单项没按预期工作、报错、或把系统改坏了
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先谢谢反馈。为了让问题能定位，下面几项尽量都填上。命令行报错请**原样粘贴**，不要转述。
+  - type: input
+    id: version
+    attributes:
+      label: 工具版本
+      description: 主菜单标题里显示的版本号，例如 v7.0
+      placeholder: v7.0
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: 环境
+      description: Windows 版本与位数、是否精简版系统、是否管理员运行、杀软是什么
+      placeholder: |
+        Windows 10 22H2 x64 专业版（微软原版镜像）
+        以管理员身份双击运行
+        装了火绒
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动到出问题，按菜单顺序写清楚选了哪一项
+      placeholder: |
+        1. 双击运行，点了「是」
+        2. 主菜单按 4
+        3. 按 3（网卡优化）
+        4. 到第二步就报错了
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果与实际结果
+      description: 原样贴上屏幕上的报错文字
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志
+      description: 程序目录下 logs\ 里对应时间的日志，相关几行贴上来（注意可能有本机路径，不想公开可以删掉路径部分）
+      render: text
+    validations:
+      required: false

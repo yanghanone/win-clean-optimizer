@@ -222,10 +222,7 @@ echo ---------- ÎÄ¼þÏµÍ³¼ì²é Óë ´ÅÅÌÓÅ»¯ ----------
 echo   ÕâÒ»Ïî×îÂý£ºchkdsk Ö»¶Á¼ì²é¼¸·ÖÖÓ£¬defrag ¿ÉÄÜ°ëÐ¡Ê±¡£±¾Ä£¿é²»ÅÜËü£¬ÃâµÃÄãÒÔÎª¿¨ËÀ¡£
 echo   Òª¼ì²é´ÅÅÌ£º¿ªÊ¼²Ëµ¥ËÑ cmd£¬ÓÒ¼ü"ÒÔ¹ÜÀíÔ±Éí·ÝÔËÐÐ"£¬ÊäÈë chkdsk C: /scan
 :M1END
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MENU
 
 
@@ -297,10 +294,7 @@ for /f "usebackq delims=" %%b in ("%_FS%") do echo %%b >> "%LOG%"
 del "%_FS%" >nul 2>&1
 echo.
 echo ÇåÀíÍê³É£¬¸÷Ä¿Â¼Ç°ºó¶Ô±ÈÒÑÐ´Èë£º%LOG%
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MENU
 
 
@@ -370,18 +364,12 @@ goto M3END
 echo   Ã»ÓÐ¿ÉÇåÀíµÄ²ÐÁôÏî£¬Ìø¹ýÉ¾³ý²½Öè¡£
 
 :M3END
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M3MENU
 
 :BKFAIL
 echo   [¾¯¸æ] ×¢²á±í±¸·ÝÊ§°Ü£¬Îª±£Ö¤°²È«£¬±¾ÂÖ²»×öÈÎºÎÉ¾³ý¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M3MENU
 
 
@@ -495,10 +483,7 @@ echo   3 ¸Ä MTU£ºÕý³£ÒÔÌ«Íø¸Ä MTU Ö»»áÌíÂÒ£¬³ý·ÇÄã×ß PPPoE ²¦ºÅ¡£
 echo   4 ¹Ì¶¨ TCP ´°¿Ú´óÐ¡£ºÏÖ´úÏµÍ³´°¿ÚÊÇ×Ô¶¯µ÷ÓÅµÄ£¬Ð´ËÀ¸üÂý¡£
 echo.
 echo   ¸Ä¶¯Ç°µÄ±¸·ÝÔÚ logs Ä¿Â¼£¬regnet_ ¿ªÍ·µÄÈý¸ö .reg Ë«»÷¾ÍÄÜ»¹Ô­¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M3MENU
 REM ============================================================
 REM  Ä£¿é 4  ÍøÂç
@@ -593,18 +578,12 @@ powershell -NoProfile -Command "$b=@(Get-NetAdapterAdvancedProperty -ErrorAction
 powershell -NoProfile -Command "$p=Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Power' -Name HiberbootEnabled -ErrorAction SilentlyContinue; '    ¿ìËÙÆô¶¯ HiberbootEnabled = ' + $p.HiberbootEnabled"
 echo   ÐÞ¸´Íê³É¡£ÇëÖØÆôµçÄÔ£¬È»ºó¼ÇÒ»´Î´Ó°´ÏÂ¿ª»úµ½ÓÒÏÂ½ÇÍøÂçÍ¼±ê±äÕý³£ÓÃÁË¶àÉÙÃë¡£
 echo   Èç¹û»¹ÊÇ 30 ÃëÒÔÉÏ£¬´ó¸ÅÂÊÊÇ½»»»»ú¶Ë¿Ú·ÅÐÐÂý»òÂ·ÓÉÆ÷ DHCP Âý£¬°ÑÍøÏßÖ±Á¬Â·ÓÉÆ÷ÊÔ¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NETOPTEND
 echo   [¾¯¸æ] ±¸·ÝÊ§°Ü£¬Îª°²È«Æð¼ûÒÑÖÐÖ¹¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 
@@ -646,10 +625,7 @@ echo    Ðø×âÍê³É£¬Èç¹ûÕâÀï±¨´í»òÒ»Ö±ÄÃ²»µ½µØÖ·£¬ÖØÆôÒ»´ÎµçÄÔ¼´¿É»Ö¸´
 echo.
 echo ---------- ÐÞÍêÂíÉÏ²âÒ»ÏÂ ----------
 powershell -NoProfile -Command "$cfg=Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1; $gw=$cfg.IPv4DefaultGateway.NextHop; '±¾»úIP  : ' + $cfg.IPv4Address.IPAddress; 'Íø¹Ø    : ' + $gw + '   Í¨ ' + (Test-Connection -ComputerName $gw -Count 2 -Quiet); $sw=[System.Diagnostics.Stopwatch]::StartNew(); $r=$null; try{ $r=Resolve-DnsName 'www.baidu.com' -DnsOnly -QuickTimeout -ErrorAction Stop }catch{}; $sw.Stop(); if($r){ 'ÓòÃû½âÎö: ³É¹¦   ' + $sw.ElapsedMilliseconds + ' ms' } else { 'ÓòÃû½âÎö: Ê§°Ü£¬½¨ÒéÓÃµÚ 3 Ïî»òµÚ 6 Ïî¿´ DNS' }"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NETD
@@ -685,10 +661,7 @@ echo ¿ª»úµ½ÄÃµØÖ·³¬¹ý 15 Ãë£ºµÈ DHCP Âý£¬ÓÃµÚ 6 ÏîÉ¨ÃèºóÉè¹Ì¶¨ IP
 echo ÑùÑùÕý³£ ¿ª»ú»¹ÊÇµÈ¼¸Ê®Ãë£º¶à°ëÊÇ½»»»»ú¶Ë¿Ú·ÅÐÐÂý£¬°ÑÍøÏßÖ±Á¬Â·ÓÉÆ÷¶Ô±ÈÒ»´Î
 echo.
 echo   ±¨¸æÒÑ´æµ½ logs\netcheck_%DT%.txt
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NET3
@@ -711,10 +684,7 @@ echo ÕýÔÚË¢ÐÂ DNS...
 ipconfig /flushdns >nul 2>&1
 echo.
 echo   Íê³É£¬ÇëÖØÆôµçÄÔºóÔÙÉúÐ§¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NET7
@@ -753,18 +723,12 @@ echo ÕýÔÚÖØÆôÍø¿¨ÈÃ»¹Ô­ÉúÐ§...
 powershell -NoProfile -Command "$a=Get-NetAdapter | Where-Object { -not $_.Virtual -and $_.Status -eq 'Up' } | Select-Object -First 1; if($a){ try{ Restart-NetAdapter -Name $a.Name -ErrorAction Stop; '    Íø¿¨ ' + $a.Name + ' ÒÑÖØÆô' }catch{ '    Íø¿¨ÖØÆôÊ§°Ü£¬ÇëÊÖ¶¯½ûÓÃÔÙÆôÓÃ' } }" 2>&1
 echo.
 echo   Èç¹û»¹²»ÉúÐ§£¬ÖØÆôÒ»´ÎµçÄÔ¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NET7NONE
 echo   Ã»ÓÐÕÒµ½±¸·ÝÎÄ¼þ£¬ËµÃ÷»¹Ã»Ö´ÐÐ¹ýÒ»¼üÓÅ»¯¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 
@@ -790,10 +754,7 @@ echo  4 Íø¹ØºÍ DNS ¶¼ºÜÔç¾ÍÍ¨£¬µ«Í¼±ê»¹ÔÚ×ªÈ¦£ºÍøÂçÆäÊµÍ¨ÁË£¬ÊÇÍ¼±ê×´Ì¬Ë¢ÐÂÂý£¬²
 echo  5 Ç°¼¸Ãë IP Îª¿Õ£¬ºóÃæ²Å³öÏÖ£ºµÈµÈ¿´ DHCP£¬Èô³¬¹ý 15 Ãë²ÅÄÃµ½£¬¿¼ÂÇ¹Ì¶¨ IP
 echo.
 echo   ¼ÇÂ¼ÒÑ´æµ½ logs\boottrace_%DT%.txt£¬°ÑÕâ¸öÎÄ¼þ·¢³öÀ´¾ÍÄÜ¶¨Î»¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 :NET12
@@ -850,10 +811,7 @@ goto NETSTAP
 
 :NET12END
 echo   ¼ÇÂ¼ÒÑ´æµ½ logs\lan_%DT%.txt
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 REM ============================================================
@@ -888,10 +846,7 @@ echo 6 HTTP Ì½²âÒ»Ö±Ê§°Ü¡¢×îºó¿¿±»¶¯°üÅÐ¶¨£ºÏµÍ³Ì½²âµØÖ·¿ÉÄÜ±»¸Ä¹ý£¬¿´ÉÏÃæ NCSI 
 echo 7 EnableActiveProbing ÊÇ 0 »òÌ½²âµØÖ·²»ÊÇ msftconnecttest£ºÕâÊÇÍ¼±êÍíÁÁµÄÖ±½ÓÔ­Òò
 echo.
 echo   ¼ÇÂ¼ÒÑ´æµ½ logs\nettime_%DT%.txt
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 
@@ -1011,10 +966,7 @@ echo.
 echo [%DT%] Éè¹Ì¶¨IP %CAND% Íø¿¨ %IFN% Íø¹Ø %CGW% >> "%LOG%"
 echo [%DT%] Éè¹Ì¶¨IP %CAND% Íø¿¨ %IFN% Íø¹Ø %CGW% >> "%LOGDIR%\fixip_%DT%.txt"
 echo   µ½µ×³ÉÃ»³É£¬¿´ÉÏÃæ»Ø¶ÁµÄ IP ºÍ ping ½á¹û£»¼ÇÂ¼ÒÑ´æµ½ logs\fixip_%DT%.txt
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 
 REM ---------- ¸Ä»Ø×Ô¶¯»ñÈ¡ ----------
@@ -1032,10 +984,7 @@ ipconfig /renew
 echo.
 ipconfig | findstr /i "IPv4"
 echo [%DT%] ¸Ä»ØDHCP Íø¿¨ %IFN% >> "%LOGDIR%\fixip_%DT%.txt"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M4
 REM ============================================================
 REM  Ä£¿é4 À©Õ¹  Ð­ÒéÓëÁ´Â·Éî¶ÈÓÅ»¯
@@ -1162,10 +1111,7 @@ goto NNETEND
 :NNETEND
 echo.
 echo   ×öÍêÁË¡£±¸·ÝºÍ¼ÇÂ¼¶¼ÔÚ logs Ä¿Â¼¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto NNET
 REM  Ä£¿é 5  ÄÚ´æ
 REM ============================================================
@@ -1186,10 +1132,7 @@ powershell -NoProfile -Command "$o=Get-CimInstance Win32_OperatingSystem; 'ÓÅ»¯º
 echo.
 echo   ËµÃ÷£ºÕâÒ»²½ÊÇÈÃ¿ÕÏÐ½ø³Ì°ÑÄÚ´æ»¹¸øÏµÍ³£¬Ð§¹ûÊÇÔÝÊ±µÄ¡£
 echo         Èç¹ûÄÚ´æ³£Äê³Ô½ô£¬ÕæÕýÓÐÐ§µÄÊÇ¹Øµô²»ÓÃµÄºóÌ¨³ÌÐòºÍä¯ÀÀÆ÷±êÇ©Ò³¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MENU
 
 
@@ -1228,10 +1171,7 @@ if exist "%DLLTXT%" type "%DLLTXT%"
 echo.
 echo   ËµÃ÷£º64Î»Ö¸ System32£¬32Î»Ö¸ SysWOW64£¬¸ö±ðÏîÄ³Ò»²àÈ±Ê§ÊÇÕý³£µÄ¡£
 echo   ½á¹ûÒÑÐ´Èë£º%DLLTXT%
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M6
 
 :M6B
@@ -1249,10 +1189,7 @@ if exist "%AGTTXT%" type "%AGTTXT%"
 echo.
 echo   ½á¹ûÒÑÐ´Èë£º%AGTTXT%
 echo   ËµÃ÷£ºÍË³öÂë·Ç0Í¨³£±íÊ¾¸Ã×é¼þÔÚµ±Ç°ÏµÍ³ÎÞÐè×¢²á£¬²»Ó°ÏìÊ¹ÓÃ¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M6
 
 :M6C
@@ -1269,10 +1206,7 @@ sfc /scannow
 echo [%DT%] Ä£¿é6 sfc /scannow ½áÊø >> "%LOG%"
 echo.
 echo   ¼ì²é½áÊø¡£ÏêÏ¸ÈÕÖ¾ÔÚ C:\Windows\Logs\CBS\CBS.log
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M6
 
 :M6D
@@ -1289,10 +1223,7 @@ DISM /Online /Cleanup-Image /RestoreHealth
 echo [%DT%] Ä£¿é6 DISM RestoreHealth ½áÊø >> "%LOG%"
 echo.
 echo   ÐÞ¸´½áÊø¡£½¨ÒéÔÙÓÃ [3] ÅÜÒ»´Î sfc /scannow È·ÈÏ¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M6
 
 REM ============================================================
@@ -1364,10 +1295,7 @@ start "" explorer.exe
 ping -n 4 127.0.0.1 >nul
 "%SystemRoot%\System32\ie4uinit.exe" -show >nul 2>&1
 echo   Íê³É¡£×ÀÃæÒÑ¾­Ë¢ÐÂºÃÁË¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M7
 
 :M7B
@@ -1406,10 +1334,7 @@ start "" explorer.exe
 ping -n 4 127.0.0.1 >nul
 "%SystemRoot%\System32\ie4uinit.exe" -show >nul 2>&1
 echo   Íê³É¡£×ÀÃæÒÑ¾­Ë¢ÐÂºÃÁË¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M7
 
 :M7D
@@ -1427,10 +1352,7 @@ echo ÕýÔÚÖØÐÂÆô¶¯×ÊÔ´¹ÜÀíÆ÷...
 start "" explorer.exe
 ping -n 2 127.0.0.1 >nul
 echo   Íê³É¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M7
 
 :M7E
@@ -1455,10 +1377,7 @@ ping -n 4 127.0.0.1 >nul
 "%SystemRoot%\System32\ie4uinit.exe" -show >nul 2>&1
 echo.
 echo   Íê³É¡£Í¼±ê»áÖØÐÂÉú³É£¬Í·¼¸Ãë¿ÉÄÜÏÔÊ¾µÃÂýÒ»µã¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M7
 REM ============================================================
 REM  Ä£¿é 8  ÏµÍ³Ìå¼ì
@@ -1490,10 +1409,7 @@ cls
 echo ---------- ÏµÍ³ÓëÓ²¼þ×ÜÀÀ ----------
 echo.
 powershell -NoProfile -Command "$o=Get-CimInstance Win32_OperatingSystem; $c=Get-CimInstance Win32_ComputerSystem; $p=Get-CimInstance Win32_Processor | Select-Object -First 1; $b=Get-CimInstance Win32_BaseBoard; $m=Get-CimInstance Win32_PhysicalMemory | ForEach-Object { [math]::Round($_.Capacity/1GB,0) }; 'ÏµÍ³°æ±¾: ' + $o.Caption + '  ' + $o.Version + '  ÄÚ²¿°æ±¾ ' + $o.BuildNumber; '°²×°ÈÕÆÚ: ' + $(if($o.InstallDate){ $o.InstallDate.ToString('yyyy-MM-dd') } else { 'Î´Öª' }); '¼ÆËã»úÃû: ' + $c.Name; '´¦ÀíÆ÷  : ' + $p.Name.Trim() + '  ' + $p.NumberOfCores + ' ºË ' + $p.NumberOfLogicalProcessors + ' Ïß³Ì'; 'ÄÚ´æºÏ¼Æ: ' + [math]::Round($c.TotalPhysicalMemory/1GB,2) + ' GB  ÄÚ´æÌõ: ' + ($m -join ' + '); 'ÏÔ¿¨    : ' + ((Get-CimInstance Win32_VideoController | ForEach-Object { $_.Name }) -join '¡¢'); 'Ö÷°å    : ' + $b.Manufacturer + ' ' + $b.Product; '¿ª»úÊ±¼ä: ' + $o.LastBootUpTime.ToString('yyyy-MM-dd HH:mm') + '  ÒÑÔËÐÐ ' + [math]::Round(((Get-Date)-$o.LastBootUpTime).TotalHours,1) + ' Ð¡Ê±'"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M8
 
 :M8B
@@ -1503,10 +1419,7 @@ echo.
 powershell -NoProfile -Command "try { $d=@(Get-PnpDevice -ErrorAction Stop | Where-Object { $_.Present -and $_.Status -ne 'OK' }); if($d.Count -eq 0){ 'Éè±¸¹ÜÀíÆ÷ÀïÃ»ÓÐÒì³£Éè±¸£¬È«²¿Õý³£¡£' } else { '·¢ÏÖ ' + $d.Count + ' ¸öÒì³£Éè±¸£º'; $d | Sort-Object Status | ForEach-Object { '  [' + $_.Status + '] ' + $_.Class + ' / ' + $_.FriendlyName } } } catch { 'µ±Ç°ÏµÍ³¶Á²»µ½Éè±¸×´Ì¬£¨PowerShell ×é¼þ¿ÉÄÜ±»¾«¼ò£©£¬ÇëÖ±½Ó´ò¿ªÉè±¸¹ÜÀíÆ÷²é¿´' }"
 echo.
 echo   ´¦Àí½¨Òé£º×´Ì¬Îª Error µÄÏÈÖØ×°Çý¶¯£»Unknown µÄ¶àÊÇ²å¹ýÃ»×°ºÃÇý¶¯µÄÉè±¸¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M8
 
 :M8C
@@ -1516,10 +1429,7 @@ echo.
 powershell -NoProfile -Command "try { $e=@(Get-EventLog -LogName System -EntryType Error -Newest 10 -ErrorAction Stop); if($e.Count -eq 0){ 'ÏµÍ³ÈÕÖ¾ÀïÃ»ÓÐ´íÎó¼ÇÂ¼¡£' } else { '×î½ü ' + $e.Count + ' ÌõÏµÍ³´íÎó£¬Ê±¼äµ¹Ðò£º'; $e | ForEach-Object { $m=''; try { $x=$_.Message; if($x){ $m=($x -split [Environment]::NewLine)[0]; if($m.Length -gt 70){ $m=$m.Substring(0,70) } } } catch { $m='£¨ÏûÏ¢ÎÞ·¨½âÎö£©' }; $_.TimeGenerated.ToString('MM-dd HH:mm') + '  ' + $_.Source + '  ID=' + $_.EventID + '   ' + $m } } } catch { '¶ÁÈ¡ÏµÍ³ÈÕÖ¾Ê§°Ü£º' + $_.Exception.Message }"
 echo.
 echo   ËµÃ÷£ºID 41¡¢7000¡¢7001 ÕâÀà¶à°ëÊÇ¶Ïµç»òÇý¶¯ÎÊÌâ£»·´¸´³öÏÖµÄ²ÅÖµµÃ×·¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M8
 
 :M8D
@@ -1551,10 +1461,7 @@ goto M8DEND
 echo.
 echo   Ã»ÓÐÐèÒª´¦ÀíµÄ¹Â¶ù·þÎñ¡£
 :M8DEND
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M8
 
 :M8E
@@ -1565,10 +1472,7 @@ echo.
 powershell -NoProfile -Command "$q=[char]34; $L=@(); Get-ScheduledTask -ErrorAction SilentlyContinue | ForEach-Object { $t=$_; foreach($a in $t.Actions){ $e=$a.Execute; if(-not $e){ continue }; $e=[Environment]::ExpandEnvironmentVariables($e.Trim()).Trim($q); if($e -match '[\\/]'){ if(-not (Test-Path -LiteralPath $e)){ $L += ,@(($t.TaskPath+$t.TaskName),$e) } } } }; if($L.Count -eq 0){ 'Ã»ÓÐ·¢ÏÖÖ¸ÏòÒÑÉ¾³ý³ÌÐòµÄ¼Æ»®ÈÎÎñ¡£' } else { '·¢ÏÖ ' + $L.Count + ' ¸öÒÉËÆ²ÐÁôÈÎÎñ£¨Ö»ÌáÊ¾£¬²»É¾³ý£©£º'; $i=0; foreach($x in $L){ $i++; [string]$i + '. ' + $x[0]; '   Ö¸Ïò: ' + $x[1] } }"
 echo.
 echo   ÒªÇåÀíµÄ»°£º¿ªÊ¼²Ëµ¥ËÑ¡°ÈÎÎñ¼Æ»®³ÌÐò¡±£¬°´ÉÏÃæµÄÃû³ÆÕÒµ½ºóÉ¾³ý¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M8
 
 REM ============================================================
@@ -1615,10 +1519,7 @@ echo [%DT%] Çå¿Õ»ØÊÕÕ¾ >> "%LOG%"
 echo.
 echo   Íê³É¡£¿ÉÓÃ¿Õ¼ä£º
 powershell -NoProfile -Command "$d=Get-PSDrive C; 'CÅÌ¿ÉÓÃ ' + [math]::Round($d.Free/1GB,1) + ' GB'"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 :M9A2
@@ -1651,10 +1552,7 @@ echo.
 echo   ËµÃ÷£ºÖ»Çå»ØÊÕÕ¾ÀïµÄÎÄ¼þ£¬ÕË»§Ä¿Â¼ºÍ desktop.ini ¶¼±£Áô£¬
 echo         ÇåÍê»ØÊÕÕ¾¹¦ÄÜÕÕ¾É¿ÉÓÃ£¬²»»á³öÏÖ¡°»ØÊÕÕ¾ÒÑËð»µ¡±µÄÌáÊ¾¡£
 echo         Ê§°ÜÊý²»Îª 0 µÄ»°£¬Í¨³£ÊÇÎÄ¼þÕý±»Ä³¸ö³ÌÐòÕ¼ÓÃ£¬¹ØµôÔÙÊÔÒ»´Î¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 :M9B
@@ -1677,10 +1575,7 @@ echo [%DT%] ×é¼þ´æ´¢ÇåÀí ½áÊø >> "%LOG%"
 echo.
 echo ÇåÀíºó CÅÌ¿Õ¼ä£º
 powershell -NoProfile -Command "$d=Get-PSDrive C; '¿ÉÓÃ ' + [math]::Round($d.Free/1GB,1) + ' GB'"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 :M9C
@@ -1709,10 +1604,7 @@ ping -n 4 127.0.0.1 >nul
 "%SystemRoot%\System32\ie4uinit.exe" -show >nul 2>&1
 echo.
 echo   Íê³É¡£»º´æ»áÖØÐÂÉú³É£¬Í·¼¸Ãë¿ÉÄÜÏÔÊ¾ÂýÒ»µã¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 :M9D
@@ -1735,18 +1627,12 @@ echo.
 echo ÕýÔÚÐ´ÈëÄ¬ÈÏÄÚÈÝ£¬Ô­ÎÄ¼þÒÑ±¸·Ý...
 powershell -NoProfile -Command "$p=$env:SystemRoot+'\System32\drivers\etc\hosts'; $t=@('# Default hosts file restored by SysCleanTool','127.0.0.1  localhost','::1  localhost'); try { Set-Content -LiteralPath $p -Value $t -Encoding ASCII -ErrorAction Stop; 'ÒÑ»¹Ô­ÎªÄ¬ÈÏ hosts¡£' } catch { 'Ð´ÈëÊ§°Ü£º' + $_.Exception.Message }"
 echo [%DT%] hosts »¹Ô­ >> "%LOG%"
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 :M9DNOHOST
 echo   [×¢Òâ] Ã»ÕÒµ½ hosts ÎÄ¼þ£¬ÏµÍ³¿ÉÄÜ±»¾«¼òµôÁË¡£
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto M9
 
 REM ============================================================
@@ -1866,10 +1752,7 @@ echo [%DT%] ÏÞÖÆÊÂ¼þÈÕÖ¾ÉÏÏÞ >> "%LOG%"
 goto MAEND
 
 :MAEND
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MA
 
 REM ============================================================
@@ -2051,10 +1934,7 @@ echo [%DT%] Ä£¿éB-5 ³ÌÐò°²×°Ê§°ÜÐÞ¸´ ¹Ø¼ü×Ö %MK% >> "%LOG%"
 del "%OUT%" >nul 2>&1
 goto MB
 :MBEND
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MB
 REM ============================================================
 REM  Ä£¿éC  ´ÅÅÌ¿Õ¼äÓëÓ²ÅÌ½¡¿µ
@@ -2288,10 +2168,7 @@ echo         ¶Á´í»òÐ´´í²»ÊÇ 0£¬¸Ï½ô±¸·Ý»»ÅÌ¡£
 echo         Ä¥ËðÖµÊÇ 0 µ½ 100£¬Ô½´óÔ½½Ó½üÊÙÃü¾¡Í·£¬Ö»ÓÐ¹ÌÌ¬ÅÌ»á±¨¡£
 goto MCEND
 :MCEND
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MC
 
 REM ============================================================
@@ -2528,10 +2405,7 @@ echo   ÉÏÃæÄÇ¸öÄ¿Â¼ÀïÒ»¸ö .inf ¶¼Ã»ÕÒµ½¡£
 echo   ¿ÉÄÜÊÇÉÏ´Îµ¼³öÃ»³É¹¦£¬»»¸öÎ»ÖÃÖØ×öµÚ 2 Ïî¸üÎÈ¡£
 goto MDEND
 :MDEND
-echo.
-echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
-timeout /t 300 >nul 2>nul
-if errorlevel 1 pause >nul
+call :PAUSEBACK
 goto MD
 REM  ×Ó¹ý³Ì
 REM ============================================================
@@ -2549,3 +2423,9 @@ echo.
 endlocal
 exit /b 0
 
+:PAUSEBACK
+echo.
+echo   ¿´Íê°´ÈÎÒâ¼ü·µ»Ø
+timeout /t 300 >nul 2>nul
+if errorlevel 1 pause >nul
+goto :eof
