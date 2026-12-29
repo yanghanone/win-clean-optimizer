@@ -10,6 +10,8 @@
 - README 补全模块 A、B、C、D 的说明。上一版只列了 9 个模块，实际菜单有 13 项。
 - 新增英文 README。
 - 新增本更新日志、Issue 模板、重构计划（`docs/REFACTOR-PLAN.md`）。
+- README 加状态徽章，新增「跟别的脚本比，区别在哪」小节，把驱动备份分机器、PE 兼容、零依赖列成卖点。
+- 加主菜单实拍截图 docs/screenshots/main-menu.png，中英文 README 同步引用。
 
 ### 验证方式
 
