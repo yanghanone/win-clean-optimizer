@@ -1,0 +1,19 @@
+# 运行产物
+logs/
+*.log
+
+# 备份与临时文件
+*.bak
+*.bak_*
+*.bak_v*
+*备份*
+备份与撤销/
+temp/
+tmp/
+
+# 打包输出
+dist/
+
+# 系统文件
+Thumbs.db
+desktop.ini

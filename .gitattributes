@@ -1,0 +1,15 @@
+# bat / cmd / hta / vbs 是 GBK 编码 + CRLF，交给 Git 转换会被改坏，按二进制原样存取
+*.bat   -text
+*.cmd   -text
+*.hta   -text
+*.vbs   -text
+
+# PowerShell 脚本存成 UTF-8 BOM + CRLF，保留 CRLF
+*.ps1   text eol=crlf
+
+# 二进制产物不参与行尾换算
+*.exe   binary
+*.zip   binary
+*.7z    binary
+*.png   binary
+*.ico   binary
